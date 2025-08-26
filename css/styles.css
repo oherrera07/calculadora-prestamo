@@ -1,0 +1,29 @@
+header {
+    margin-botton: 0;
+}
+.container {
+    padding-top: 0;
+    
+}
+.card {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 5px;
+    padding-top:0;
+    margin: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.input-group {
+    display: flex;
+}
+.input-group-text {
+    background-color: #eee;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+}
+input.form-control {
+    flex: 1;
+}
+
+

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Préstamo Mejoravit</title>
+     <link rel="icon" href="./img/calculator.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <header class="bg-danger text-white text-center py-3">
+        <h1 class="mb-0">Calculadora de Préstamo Mejoravit</h1>
+    </header>
+
+    <main class="container my-5">
+        <div class="card p-4 shadow-sm" id="impresion">
+            <h4 class="card-title text-center mb-4">Datos del Préstamo</h4>
+            <form id="loan-form">
+                <div class="row g-3 mb-4 justify-content-center">
+                    <div class="col-md-4">
+                        <label for="subcuenta" class="form-label">Saldo en Subcuenta de Vivienda</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-danger text-white">$</span>
+                            <input type="text" id="subcuenta" class="form-control" placeholder="0.00" onblur="formatearNumero(this)">
+                        </div>
+                    </div>
+                    </div>
+                    <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label for="credito" class="form-label">Monto del Crédito Solicitado</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-danger text-white">$</span>
+                            <input type="text" id="credito" class="form-control" placeholder="0.00" onblur="formatearNumero(this)">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="honorarios" class="form-label">Honorarios Financieros</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-danger text-white">$</span>
+                            <input type="text" id="honorarios" class="form-control" placeholder="0.00" onblur="formatearNumero(this); calcularLibres();">
+                        </div>
+                    </div>
+                
+
+                
+                
+                
+                    <div class="col-md-4">
+                        <label for="monto-recibir" class="form-label">Monto Total que Recibiría</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-danger text-white">$</span>
+                            <input type="text" id="monto-recibir" class="form-control" placeholder="0.00" readonly>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr class="my-5 shadow-sm border-2">
+                
+                <div class="row g-3 mb-4 justify-content-center">
+                    <div class="col-4">
+                        <h4 class="mb-4 text-center">Sus Aportaciones</h4>
+                    </div>
+                    </div>
+                    <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label for="pagos-mensuales1" class="form-label">Número de Pagos</label>
+                        <input type="text" id="pagos-mensuales1" class="form-control" placeholder="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="monto-mensualidad1" class="form-label">Monto Mensualidad</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-danger text-white">$</span>
+                            <input type="text" id="monto-mensualidad1" class="form-control" placeholder="0.00" onblur="formatearNumero(this); calcularPt1();">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="pago-total1" class="form-label">Total a Pagar</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-danger text-white">$</span>
+                            <input type="text" id="pago-total1" class="form-control" placeholder="0.00" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    
+                    <div class="col-md-4">
+                        <label for="pagos-mensuales2" class="form-label">Número de Pagos</label>
+                        <input type="text" id="pagos-mensuales2" class="form-control" placeholder="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="monto-mensualidad2" class="form-label">Monto Mensualidad</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-danger text-white">$</span>
+                            <input type="text" id="monto-mensualidad2" class="form-control" placeholder="0.00" onblur="formatearNumero(this); calcularPt2();">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="pago-total1" class="form-label">Total a Pagar</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-danger text-white">$</span>
+                            <input type="text" id="pago-total2" class="form-control" placeholder="0.00" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-5 shadow-sm border-2">
+
+                <div class="col-12">
+                    <h4 class="mb-4 text-center">Aportaciones del Patrón</h4>
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label for="num-aportaciones" class="form-label">Número de Aportaciones</label>
+                        <input type="text" id="num-aportaciones" class="form-control" placeholder="0" >
+                    </div>
+                    <div class="col-md-4">
+                        <label for="monto-aportacion" class="form-label">Monto Aportación</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-danger text-white">$</span>
+                            <input type="text" id="monto-aportacion" class="form-control" placeholder="0.00" onblur="formatearNumero(this); calcularPt3();">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="total-aportaciones" class="form-label">Total Aportado</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-danger text-white">$</span>
+                            <input type="text" id="total-aportaciones" class="form-control" placeholder="0.00" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </form>
+        </div>
+        <div class="text-center mt-4">
+                    <button type="button" class="btn btn-light btn-lg" onclick="limpiar()">Limpiar</button>
+                    <button type="button" class="btn btn-danger btn-lg" onclick="generarPDF()">Imprimir</button>
+                </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-GLF25rB7uB/2w5+6t/z3+J8VfA4QWwB3gP+hXyFpB5N6K4C5nK/oQc" crossorigin="anonymous"></script>
+    <script src="./js/index.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</body>
+</html>
